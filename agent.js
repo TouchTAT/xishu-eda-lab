@@ -1,4 +1,4 @@
-// [AI 01] Codex 辅助实现。读取逗号分隔文本或从电子表格复制的制表符文本。
+// [AI 01] 解析与统计
 "use strict";
 function parse(text) {
   if (text.length > 2000000) throw Error("请使用 2 MB 以内的小表。");
@@ -31,7 +31,6 @@ function parse(text) {
   return {heads,rows};
 }
 
-// [AI 02] 每列记录类型、缺失和四分位距离群点。绝不自动修改输入。
 const na=x=>/^(?:NA|N\/A|NULL|NAN|缺失)?$/i.test(x);
 const pct=x=>(100*x).toFixed(1)+"%";
 function profile(name,values){
@@ -50,7 +49,7 @@ function profile(name,values){
   return out;
 }
 
-// [AI 03] 感知目标和数据状态，选择分析工具，按优先级生成可复核建议。
+// [AI 02] 检查与建议
 function analyze(text,target,goal){
   const {heads,rows}=parse(text), n=rows.length;
   const t=heads.indexOf(target), y=rows.map(r=>r[t]);
@@ -100,5 +99,4 @@ function analyze(text,target,goal){
   return {goal,target,n,columns:heads.length,missing,dup,positive,balance,stats,steps,actions};
 }
 
-// [AI 04] 独立导出规则引擎，供离线单元测试调用。
 if(typeof module!=="undefined")module.exports={parse,profile,analyze};
